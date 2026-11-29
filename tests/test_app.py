@@ -40,3 +40,15 @@ def test_add_contact():
     )
 
     assert response.status_code == 201
+
+def test_add_contact_missing_number():
+    client = app.test_client()
+
+    response = client.post(
+        "/contacts",
+        json={
+            "name": "David"
+        }
+    )
+
+    assert response.status_code == 400    
