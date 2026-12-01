@@ -1,0 +1,33 @@
+
+name: Phonebook CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["Phonebook CI Pipeline"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: self-hosted
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Deploy to Minikube
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Check deployment
+        run: |
+          kubectl rollout status deployment/phonebook-api
+          kubectl get pods
+          kubectl get services
+

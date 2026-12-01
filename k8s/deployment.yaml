@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: phonebook-api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: phonebook-api
+
+  template:
+    metadata:
+      labels:
+        app: phonebook-api
+
+    spec:
+      containers:
+        - name: phonebook-api
+          image: masud420/phonebook-api:v1
+          imagePullPolicy: Always  
+          ports:
+            - containerPort: 5000
