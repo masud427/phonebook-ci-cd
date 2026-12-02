@@ -2,3 +2,4 @@
 __pycache__/
 .pytest_cache/
 .env
+k8s/secrets/secret.yaml

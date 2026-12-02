@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 
@@ -20,7 +21,42 @@ spec:
       containers:
         - name: phonebook-api
           image: masud420/phonebook-api:v1
+          imagePullPolicy: Always
 
-          imagePullPolicy: Always  
+          envFrom:
+            - configMapRef:
+                name: phonebook-config
+
+            - secretRef:
+                name: phonebook-secret        
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
           ports:
             - containerPort: 5000
+
+          startupProbe:
+            httpGet:
+              path: /
+              port: 5000
+            failureThreshold: 30
+            periodSeconds: 2
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            periodSeconds: 10
+
