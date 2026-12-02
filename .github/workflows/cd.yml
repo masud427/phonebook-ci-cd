@@ -1,4 +1,3 @@
-
 name: Phonebook CD Pipeline
 
 on:
@@ -20,6 +19,10 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
 
+      - name: Apply ConfigMap
+        run: |
+          kubectl apply -f k8s/config/configmap.yaml
+
       - name: Deploy to Minikube
         run: |
           kubectl apply -f k8s/deployment.yaml
@@ -31,4 +34,3 @@ jobs:
           kubectl rollout status deployment/phonebook-api
           kubectl get pods
           kubectl get services
-
