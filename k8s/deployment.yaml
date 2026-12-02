@@ -20,6 +20,7 @@ spec:
       containers:
         - name: phonebook-api
           image: masud420/phonebook-api:v1
+
           imagePullPolicy: Always  
           ports:
             - containerPort: 5000
