@@ -26,9 +26,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: phonebook-config
-
             - secretRef:
-                name: phonebook-secret        
+                name: phonebook-secret
 
           resources:
             requests:

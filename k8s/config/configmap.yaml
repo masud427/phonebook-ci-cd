@@ -8,3 +8,5 @@ data:
   APP_NAME: "Phonebook API"
   APP_ENV: "development"
   APP_VERSION: "1.0"
+  DB_HOST: "postgres-service"
+  POSTGRES_DB: "phonebook"
