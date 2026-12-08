@@ -1,0 +1,14 @@
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+
+metadata:
+  name: phonebook-pdb
+
+spec:
+  minAvailable: 1
+
+  selector:
+    matchLabels:
+      app: phonebook-api
+

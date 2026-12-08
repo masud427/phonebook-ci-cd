@@ -20,8 +20,23 @@ spec:
     spec:
       containers:
         - name: phonebook-api
-          image: masud420/phonebook-api:v1
+          image: masud420/phonebook-api:ec413b11f00157445ed58a47374c6eba70650163
           imagePullPolicy: Always
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+
+          env:
+            - name: HOME
+              value: /tmp
 
           envFrom:
             - configMapRef:
